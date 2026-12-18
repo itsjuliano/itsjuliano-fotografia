@@ -48,8 +48,10 @@
     <header class="fixed top-0 left-0 w-full z-40 bg-brand-bg/90 backdrop-blur-md border-b border-stone-200/50 transition-all duration-300">
         <div class="max-w-7xl mx-auto px-6 md:px-12 h-20 flex items-center justify-between">
             <!-- Logo -->
-            <a href="#sobre" class="font-display text-xl md:text-2xl tracking-wide text-brand-graphite font-semibold flex flex-col md:flex-row md:items-baseline gap-0 md:gap-1.5">
-                itsjuliano<span class="font-light text-brand-muted text-[10px] tracking-[0.2em] block md:inline font-sans uppercase">fotografia</span>
+            <a href="#sobre" class="flex items-center shrink-0" aria-label="itsjuliano fotografia - Voltar ao topo">
+                <img src="assets/img/logo-itsjuliano.png" 
+                     alt="itsjuliano fotografia" 
+                     class="h-8 md:h-10 w-auto object-contain">
             </a>
 
             <!-- Desktop Nav -->
@@ -678,27 +680,36 @@
     <!-- FOOTER / RODAPÉ -->
     <footer class="bg-brand-graphite text-brand-bg py-12 px-6 md:px-12 lg:px-24">
         <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-center justify-between gap-8 border-b border-white/10 pb-10 mb-10">
-            <div class="text-center md:text-left">
-                <span class="font-display text-2xl tracking-wide block mb-1 font-semibold">itsjuliano<span class="font-light text-brand-bg/50 text-xs tracking-[0.2em] font-sans uppercase block md:inline md:ml-1">fotografia</span></span>
-                <span class="text-xs text-brand-bg/60 tracking-wider block font-light">Eternizando memórias reais com sensibilidade</span>
+            <!-- Bloco da Logo -->
+            <div class="flex flex-col items-center md:items-start text-center md:text-left shrink-0">
+                <a href="#sobre" aria-label="itsjuliano fotografia" class="inline-block mb-2">
+                    <img src="assets/img/logo-itsjuliano-branca.png" 
+                         alt="itsjuliano fotografia" 
+                         class="h-9 md:h-11 w-auto max-w-[200px] object-contain">
+                </a>
+                <span class="text-xs text-brand-bg/60 tracking-wider block font-light">
+                    Eternizando memórias reais com sensibilidade
+                </span>
             </div>
 
+            <!-- Links de Navegação -->
             <div class="flex flex-wrap justify-center gap-8 text-[11px] tracking-widest uppercase font-medium text-brand-bg/70">
                 <a href="#sobre" class="hover:text-white transition-colors duration-200">Sobre</a>
                 <a href="#portfolio" class="hover:text-white transition-colors duration-200">Galeria</a>
                 <a href="#investimento" class="hover:text-white transition-colors duration-200">Investimentos</a>
             </div>
 
-            <div class="flex gap-4">
+            <!-- Botão WhatsApp -->
+            <div class="flex gap-4 shrink-0">
                 <a href="https://wa.me/5586994532553" target="_blank" aria-label="WhatsApp" class="w-9 h-9 rounded-full border border-white/10 flex items-center justify-center hover:bg-brand-sage hover:text-brand-graphite transition-all duration-300">
                     <i class="fa-brands fa-whatsapp text-xs"></i>
                 </a>
             </div>
         </div>
 
+        <!-- Direitos Autorais -->
         <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-brand-bg/50 font-light text-center sm:text-left">
             <p>&copy; 2026 itsjuliano fotografia. Todos os direitos reservados.</p>
-            <p class="tracking-widest uppercase text-[9px] font-semibold text-brand-bg/30">Curadoria & Design de Luxo</p>
         </div>
     </footer>
 
