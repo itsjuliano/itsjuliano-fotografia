@@ -7,51 +7,58 @@ let touchEndX = 0;
 
 // Lista exata dos arquivos dentro de assets/img/galeria/
 const FOTOS_GALERIA = [
-    "evento 1 (0).jpg",
-    "evento 1 (1).jpg",
-    "evento 1 (2).jpg",
-    "evento 1 (3).jpg",
-    "evento 1 (4).jpg",
-    "evento 1 (5).jpg",
-    "evento 2 (0).jpg",
-    "evento 2 (1).jpg",
-    "evento 2 (2).jpg",
-    "evento 2 (3).jpg",
-    "evento 2 (4).jpg",
-    "evento 2 (5).jpg",
-    "evento 2 (6).jpg",
-    "evento 3 (0).jpg",
-    "evento 3 (1).jpg",
-    "evento 3 (2).jpg",
-    "evento 3 (3).jpg",
-    "evento 3 (4).jpg",
-    "evento 4 (0).jpg",
-    "evento 4 (1).jpg",
-    "evento 4 (2).jpg",
-    "evento 4 (3).jpg",
-    "evento 4 (4).jpg",
-    "evento 5 (0).jpg",
-    "evento 5 (1).jpg",
-    "evento 5 (2).jpg",
-    "evento 5 (3).jpg",
-    "evento 5 (4).jpg",
-    "evento 5 (5).jpg",
-    "evento 5 (6).jpg",
-    "evento 6 (0).jpg",
-    "evento 6 (1).jpg",
-    "evento 6 (2).jpg",
-    "evento 6 (3).jpg",
-    "evento 6 (4).jpg",
+    "evento 1 (0).webp",
+    "evento 1 (1).webp",
+    "evento 1 (2).webp",
+    "evento 1 (3).webp",
+    "evento 1 (4).webp",
+    "evento 1 (5).webp",
+    "evento 2 (0).webp",
+    "evento 2 (1).webp",
+    "evento 2 (2).webp",
+    "evento 2 (3).webp",
+    "evento 2 (4).webp",
+    "evento 2 (5).webp",
+    "evento 2 (6).webp",
+    "evento 3 (0).webp",
+    "evento 3 (1).webp",
+    "evento 3 (2).webp",
+    "evento 3 (3).webp",
+    "evento 3 (4).webp",
+    "evento 4 (0).webp",
+    "evento 4 (1).webp",
+    "evento 4 (2).webp",
+    "evento 4 (3).webp",
+    "evento 4 (4).webp",
+    "evento 5 (0).webp",
+    "evento 5 (1).webp",
+    "evento 5 (2).webp",
+    "evento 5 (3).webp",
+    "evento 5 (4).webp",
+    "evento 5 (5).webp",
+    "evento 5 (6).webp",
+    "evento 6 (0).webp",
+    "evento 6 (1).webp",
+    "evento 6 (2).webp",
+    "evento 6 (3).webp",
+    "evento 6 (4).webp",
 ];
+
+const FOTOS_POR_VEZ_MOBILE = 6;
+let fotosVisiveisMobile = FOTOS_POR_VEZ_MOBILE;
 
 function renderizarGaleria() {
     const carousel = document.getElementById('gallery-carousel');
+    const loadMoreWrapper = document.getElementById('gallery-load-more-wrapper');
     if (!carousel) return;
 
     carousel.innerHTML = FOTOS_GALERIA.map((arquivo, index) => {
         const caminho = encodeURI(`assets/img/galeria/${arquivo}`);
+        // No mobile, esconde as fotos além do limite inicial; no desktop (md:block), exibe todas no carrossel
+        const classeVisibilidade = index >= fotosVisiveisMobile ? 'hidden md:block' : 'block';
+
         return `
-            <div onclick="openLightbox(this)" class="carousel-card snap-start shrink-0 w-[82vw] sm:w-[340px] md:w-[380px] aspect-[3/4] rounded-2xl overflow-hidden shadow-sm bg-white cursor-zoom-in magazine-zoom relative group">
+            <div onclick="openLightbox(this)" class="carousel-card ${classeVisibilidade} md:snap-start md:shrink-0 w-full md:w-[360px] lg:w-[380px] aspect-[3/4] rounded-xl md:rounded-2xl overflow-hidden shadow-sm bg-white cursor-zoom-in magazine-zoom relative group">
                 <img src="${caminho}" 
                      data-hd="${caminho}"
                      alt="Registro fotográfico ${index + 1} - itsjuliano fotografia" 
@@ -60,6 +67,32 @@ function renderizarGaleria() {
             </div>
         `;
     }).join('');
+
+    if (loadMoreWrapper) {
+        if (fotosVisiveisMobile >= FOTOS_GALERIA.length) {
+            loadMoreWrapper.classList.add('hidden');
+        } else {
+            loadMoreWrapper.classList.remove('hidden');
+        }
+    }
+}
+
+function mostrarMaisFotos() {
+    const cards = document.querySelectorAll('#gallery-carousel .carousel-card');
+    const loadMoreWrapper = document.getElementById('gallery-load-more-wrapper');
+
+    fotosVisiveisMobile += FOTOS_POR_VEZ_MOBILE;
+
+    cards.forEach((card, index) => {
+        if (index < fotosVisiveisMobile) {
+            card.classList.remove('hidden');
+            card.classList.add('block');
+        }
+    });
+
+    if (loadMoreWrapper && fotosVisiveisMobile >= cards.length) {
+        loadMoreWrapper.classList.add('hidden');
+    }
 }
 
 // ==========================================

@@ -129,18 +129,17 @@
         </div>
     </section>
 
-    <!-- SECTION 2: GALERIA / PORTFÓLIO (CARROSSEL MODERNO + LIGHTBOX HD) -->
+    <!-- SECTION 2: GALERIA / PORTFÓLIO (GRADE 2 COLUNAS NO MOBILE + CARROSSEL NO DESKTOP) -->
     <section id="portfolio" class="py-20 md:py-28 bg-brand-bg overflow-hidden">
         <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-24">
-            <div class="flex flex-col md:flex-row md:items-end justify-between mb-12 gap-6 fade-in-section">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-10 md:mb-12 gap-6 fade-in-section">
                 <div>
                     <span class="text-xs tracking-[0.25em] uppercase text-brand-muted mb-3 font-semibold block">GALERIA</span>
-                    <h2 class="font-serif text-3xl md:text-5xl tracking-tight text-brand-graphite">Registros Recentes</h2>
                 </div>
 
-                <!-- Controles do Carrossel -->
-                <div class="flex items-center gap-3 self-start md:self-end">
-                    <span class="text-[11px] tracking-widest uppercase text-brand-muted mr-2 hidden sm:inline">Clique para ampliar</span>
+                <!-- Controles do Carrossel (visíveis apenas no Desktop) -->
+                <div class="hidden md:flex items-center gap-3 self-end">
+                    <span class="text-[11px] tracking-widest uppercase text-brand-muted mr-2">Clique para ampliar</span>
                     <button onclick="scrollCarousel(-1)" aria-label="Foto anterior" class="w-11 h-11 rounded-full border border-stone-300/80 bg-white/80 text-brand-graphite hover:bg-brand-graphite hover:text-brand-bg hover:border-brand-graphite transition-all duration-300 flex items-center justify-center shadow-sm">
                         <i class="fa-solid fa-arrow-left text-xs"></i>
                     </button>
@@ -151,10 +150,18 @@
             </div>
         </div>
 
-        <!-- Faixa do Carrossel Fluido -->
+        <!-- Container Híbrido: Grid 2 col no Mobile | Carrossel horizontal no Desktop -->
         <div class="max-w-7xl mx-auto px-6 md:px-12 lg:px-24 fade-in-section">
-            <div id="gallery-carousel" class="flex gap-6 overflow-x-auto snap-x snap-mandatory scroll-smooth no-scrollbar pb-4">
-            <!-- As 35 fotos serão inseridas automaticamente pelo main.js -->
+            <div id="gallery-carousel" class="grid grid-cols-2 gap-3 sm:gap-4 md:flex md:gap-6 md:overflow-x-auto md:snap-x md:snap-mandatory md:scroll-smooth md:no-scrollbar md:pb-4">
+                <!-- As fotos WebP serão inseridas automaticamente pelo main.js -->
+            </div>
+
+            <!-- Botão "Ver mais fotos" (visível apenas no Mobile) -->
+            <div id="gallery-load-more-wrapper" class="mt-8 text-center md:hidden">
+                <button id="gallery-load-more-btn" onclick="mostrarMaisFotos()" class="px-8 py-3.5 border border-brand-graphite/30 text-brand-graphite rounded-full text-xs tracking-widest uppercase font-semibold hover:bg-brand-graphite hover:text-brand-bg transition-all duration-300">
+                    Ver mais fotos
+                </button>
+            </div>
         </div>
     </section>
 
